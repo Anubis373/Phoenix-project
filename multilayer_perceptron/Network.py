@@ -3,6 +3,7 @@ from Layer import Layer
 
 class Network:
     layers: list[Layer]
+    outputs: list[float]
 
     def __init__(self, layer_sizes:list[int], input_size: int):
         self.layers = []
