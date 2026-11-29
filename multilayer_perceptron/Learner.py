@@ -1,5 +1,7 @@
 from Network import Network
 from data import Data
+
+
 class Learner:
     network: Network
     dataset: list[Data]

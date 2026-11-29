@@ -1,13 +1,14 @@
 from Layer import Layer
+from ActivationFunction import ActivationFunction
 
 
 class Network:
     layers: list[Layer]
 
-    def __init__(self, layer_sizes: list[int]):
+    def __init__(self, layer_sizes: list[int], activation_function: ActivationFunction):
         self.layers = []
         for i in range(1, len(layer_sizes)):
-            self.layers.append(Layer(layer_sizes[i], layer_sizes[i-1]))
+            self.layers.append(Layer(layer_sizes[i], layer_sizes[i-1], activation_function))
 
     def compute(self, inputs: list):
         current = inputs

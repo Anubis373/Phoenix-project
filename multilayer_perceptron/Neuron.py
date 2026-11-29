@@ -1,4 +1,4 @@
-from math_network import *
+from ActivationFunction import *
 import random
 
 
@@ -9,14 +9,16 @@ class Neuron:
     bias: float
     inputs: list[float]
     delta: float
+    activation_function: ActivationFunction
 
-    def __init__(self, size: int):
+    def __init__(self, size: int, activation_function: ActivationFunction):
         self.weighted_sum = 0
         self.weights = [random.uniform(-1, 1) for i in range(size)]
         self.return_value = 0
         self.bias = 1
         self.inputs = []
         self.delta = 0
+        self.activation_function = activation_function
 
     def linear_sum(self, inputs: list[float]):
         self.inputs = inputs
@@ -27,7 +29,7 @@ class Neuron:
         return(self.weighted_sum)
 
     def activate(self):
-        self.return_value = sigmoid(self.weighted_sum)
+        self.return_value = self.activation_function.activate(x=self.weighted_sum)
         return self.return_value
 
     def process(self, inputs: list[float]):
@@ -35,7 +37,8 @@ class Neuron:
         return self.activate()
 
     def calculate_delta(self, signal: float):
-        self.delta = signal * sigmoid_derivative(self.return_value)
+        self.delta = signal * self.activation_function.derivative(output=self.return_value,
+                                                                  weighted_sum=self.weighted_sum)
 
     def update_weights(self, rate: float):
         for i in range(len(self.weights)):

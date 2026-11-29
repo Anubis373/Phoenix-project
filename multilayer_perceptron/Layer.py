@@ -1,15 +1,16 @@
 from __future__ import annotations
 from Neuron import Neuron
+from ActivationFunction import ActivationFunction
 
 
 class Layer:
     neurons: list[Neuron]
     outputs: list[float]
 
-    def __init__(self, neuron_count: int, input_size: int):
+    def __init__(self, neuron_count: int, input_size: int, activation_function: ActivationFunction):
         self.neurons = []
         for i in range(neuron_count):
-            self.neurons.append(Neuron(input_size))
+            self.neurons.append(Neuron(input_size, activation_function))
         self.outputs = []
 
     def compute(self, inputs):
