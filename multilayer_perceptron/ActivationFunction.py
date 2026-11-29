@@ -9,6 +9,9 @@ class ActivationFunction:
     def derivative(self, output=None, weighted_sum=None):
         raise NotImplementedError
 
+    def name(self):
+        raise NotImplementedError
+
 
 class Sigmoid(ActivationFunction):
     def activate(self, x):
@@ -17,6 +20,8 @@ class Sigmoid(ActivationFunction):
     def derivative(self, output=None, weighted_sum=None):
         return output * (1 - output)
 
+    def name(self):
+        return("sigmoid")
 
 class ReLU(ActivationFunction):
     def activate(self, x):
@@ -28,6 +33,9 @@ class ReLU(ActivationFunction):
         else:
             return 0
 
+    def name(self):
+        return("relu")
+
 
 class TanH(ActivationFunction):
     def activate(self, x):
@@ -35,6 +43,9 @@ class TanH(ActivationFunction):
 
     def derivative(self, output=None, weighted_sum=None):
         return (1 - output ** 2)
+
+    def name(self):
+        return("tanh")
 
 
 class LeakyReLU(ActivationFunction):
@@ -54,3 +65,13 @@ class LeakyReLU(ActivationFunction):
             return 1
         else:
             return self.alpha
+
+    def name(self):
+        return 'leaky_relu'
+
+ACTIVATION_FUNCTIONS = {
+    "sigmoid": Sigmoid,
+    "tanh": TanH,
+    "relu": ReLU,
+    "leaky_relu": LeakyReLU
+}

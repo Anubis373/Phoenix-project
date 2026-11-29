@@ -1,0 +1,74 @@
+{
+    "version": "1.0.0",
+    "layers": [
+        {
+            "neurons": [
+                {
+                    "weights": [
+                        0.8404220805551763
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                },
+                {
+                    "weights": [
+                        0.10290262254205884
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                },
+                {
+                    "weights": [
+                        -0.06462089799382009
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                }
+            ]
+        },
+        {
+            "neurons": [
+                {
+                    "weights": [
+                        -0.5925693415303308,
+                        -0.20593996380694302,
+                        0.33931412577696185
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                },
+                {
+                    "weights": [
+                        0.8907258918430743,
+                        -0.9435491797838396,
+                        0.11287494074787019
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                },
+                {
+                    "weights": [
+                        -0.25746250121612735,
+                        0.5127185413705289,
+                        0.5622986275529138
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                }
+            ]
+        },
+        {
+            "neurons": [
+                {
+                    "weights": [
+                        -0.8132785261425901,
+                        0.35690351133890696,
+                        0.8688681179230358
+                    ],
+                    "activation_function": "tanh",
+                    "bias": 1
+                }
+            ]
+        }
+    ]
+}
