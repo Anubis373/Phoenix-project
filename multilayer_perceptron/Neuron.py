@@ -20,6 +20,18 @@ class Neuron:
         self.delta = 0
         self.activation_function = activation_function
 
+    @classmethod
+    def init_from_dict(cls, neuron_dict: dict):
+        neuron = cls.__new__(cls)
+        neuron.weights = neuron_dict["weights"]
+        neuron.bias = neuron_dict["bias"]
+        neuron.activation_function = ACTIVATION_FUNCTIONS[neuron_dict["activation_function"]]
+        neuron.inputs = []
+        neuron.delta = 0
+        neuron.weighted_sum = 0
+        neuron.return_value = 0
+        return neuron
+
     def linear_sum(self, inputs: list[float]):
         self.inputs = inputs
         self.weighted_sum = 0

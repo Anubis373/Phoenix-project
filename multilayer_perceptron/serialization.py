@@ -2,7 +2,6 @@ import json
 from Neuron import Neuron
 from Layer import Layer
 from Network import Network
-from ActivationFunction import *
 
 
 def dump_neuron(neuron: Neuron):
@@ -32,16 +31,28 @@ def dump_network(network: Network):
 
 
 def load_neuron(neuron_dict: dict):
-    size = len(neuron_dict["weights"])
-    activation_function = ACTIVATION_FUNCTIONS[neuron_dict["activation_function"]]
-    neuron = Neuron(size, activation_function)
-    neuron.weights = neuron_dict["weights"]
-    neuron.bias = neuron_dict["bias"]
-    print(neuron.weights)
+    neuron = Neuron.init_from_dict(neuron_dict)
+    return neuron
 
 
+def load_layer(layer_dict: dict):
+    neuron_list = []
+    for neuron in layer_dict["neurons"]:
+        neuron_list.append(load_neuron(neuron))
+    layer = Layer.init_from_list(neuron_list)
+    return layer
 
 
+def load_network_dict(network_dict: dict):
+    layer_list = []
+    for layer in network_dict["layers"]:
+        layer_list.append(load_layer(layer))
+    network = Network.init_from_list(layer_list)
+    return network
 
-network = Network([1, 3, 3, 1], TanH())
-dump_network(network)
+
+def load_network(path: str):
+    with open(path, "r") as file:
+        network_dict = json.load(file)
+    network = load_network(network_dict)
+    return network

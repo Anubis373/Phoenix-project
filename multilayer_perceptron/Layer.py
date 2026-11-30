@@ -13,6 +13,13 @@ class Layer:
             self.neurons.append(Neuron(input_size, activation_function))
         self.outputs = []
 
+    @classmethod
+    def init_from_list(cls, neurons: list):
+        layer = cls.__new__(cls)
+        layer.neurons = neurons
+        layer.outputs = []
+        return layer
+
     def compute(self, inputs):
         self.outputs = []
         for neuron in self.neurons:

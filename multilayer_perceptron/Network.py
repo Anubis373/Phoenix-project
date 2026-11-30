@@ -10,6 +10,12 @@ class Network:
         for i in range(1, len(layer_sizes)):
             self.layers.append(Layer(layer_sizes[i], layer_sizes[i-1], activation_function))
 
+    @classmethod
+    def init_from_list(cls, layer_list: list):
+        network = cls.__new__(cls)
+        network.layers = layer_list
+        return network
+
     def compute(self, inputs: list):
         current = inputs
         for layer in self.layers:
