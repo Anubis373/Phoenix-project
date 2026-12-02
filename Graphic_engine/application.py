@@ -1,8 +1,8 @@
 import pygame
-from context import Context
+from Graphic_engine.Core.context import Context
 from renderer import Renderer
-from camera import Camera
-from event_handler import Handler
+from Graphic_engine.Objects.camera import Camera
+from Graphic_engine.Core.event_handler import Handler
 
 
 class Application:
@@ -25,11 +25,15 @@ class Application:
             self.render()
 
     def update(self):
+        self.context.mouse.update_position(self.context.camera)
         self.running = self.event_handler.handle_events()
 
     def render(self):
         self.renderer.screen.fill("black")
-        for neuron in self.context.neurons:
-            neuron_position = self.context.camera.world_to_camera(neuron.position)
-            self.renderer.render_neuron(neuron_position)
+        for layer in self.context.layers:
+            self.renderer.render_layer(layer, self.context.camera)
+            for neuron in layer.neurons:
+                self.renderer.render_neuron(self.context.camera.world_to_camera(neuron.position),
+                                            self.context.camera.zoom_factor,
+                                            layer.neuron_radius)
         pygame.display.flip()
