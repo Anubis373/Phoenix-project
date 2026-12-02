@@ -10,7 +10,9 @@ pygame.init()
 window_size = pygame.Vector2(1280, 720)
 app = Application(window_size)
 
-layer = LayerVisual(pygame.Vector2(200, 200), neuron_spacing=10, neuron_radius=20, padding=3)
+layer = LayerVisual(pygame.Vector2(200, 200), neuron_spacing=15, neuron_radius=20, padding=3)
+layer.add_neuron(NeuronVisual(pygame.Vector2(10, 10)))
+layer.add_neuron(NeuronVisual(pygame.Vector2(10, 10)))
 layer.add_neuron(NeuronVisual(pygame.Vector2(10, 10)))
 
 app.context.add_layer(layer)

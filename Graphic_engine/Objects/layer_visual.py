@@ -38,7 +38,15 @@ class LayerVisual:
         self.update_layout()
 
     def update_layout(self):
+        x = self.position.x + self.padding + self.neuron_radius
         for i, neuron in enumerate(self.neurons):
-            neuron.position = (self.position
-                               + pygame.Vector2(self.neuron_radius + self.padding,
-                                                i * self.neuron_spacing + self.neuron_radius + self.padding))
+            y = (
+                self.position.y
+                + self.padding
+                + self.neuron_radius
+                + i * (
+                        2 * self.neuron_radius
+                        + self.neuron_spacing
+                )
+            )
+            neuron.position = pygame.Vector2(x, y)
